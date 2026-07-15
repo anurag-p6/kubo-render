@@ -1,14 +1,12 @@
 FROM ipfs/kubo:v0.33.2
 
-ENV IPFS_PROFILE=server
+ENV IPFS_PATH=/data/ipfs
 
-RUN ipfs init --profile=server && \
-    ipfs config Addresses.API "/ip4/0.0.0.0/tcp/5001" && \
-    ipfs config Addresses.Gateway "/ip4/0.0.0.0/tcp/8080" && \
-    ipfs config --json API.HTTPHeaders.Access-Control-Allow-Origin '["*"]' && \
-    ipfs config --json API.HTTPHeaders.Access-Control-Allow-Methods '["PUT","POST","GET"]' && \
-    ipfs config --json API.HTTPHeaders.Access-Control-Allow-Headers '["Authorization","Content-Type"]'
+COPY start.sh /start.sh
 
-EXPOSE 5001 8080
+USER root
+RUN chmod +x /start.sh && mkdir -p /data/ipfs && chmod -R 777 /data/ipfs
 
-CMD ["ipfs", "daemon", "--migrate"]
+EXPOSE 5001
+
+ENTRYPOINT ["/start.sh"]
