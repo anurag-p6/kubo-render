@@ -1,4 +1,4 @@
-FROM ipfs/kubo:v0.33.2
+FROM ipfs/kubo:v0.42.0
 
 ENV IPFS_PATH=/data/ipfs
 
